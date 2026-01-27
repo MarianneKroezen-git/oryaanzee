@@ -1,0 +1,89 @@
+{
+  "common": {
+    "home": "Home",
+    "properties": "Holiday homes",
+    "about": "About us",
+    "contact": "Contact",
+    "blog": "Blog",
+    "book": "Book",
+    "bookNow": "Book now",
+    "learnMore": "Learn more",
+    "viewAll": "View all"
+  },
+  "home": {
+    "hero": {
+      "title": "Ultimate enjoyment in Egmond",
+      "subtitle": "Discover our unique holiday homes right by the sea",
+      "cta": "View our homes"
+    },
+    "properties": {
+      "title": "Our holiday homes",
+      "subtitle": "Three unique accommodations for an unforgettable holiday",
+      "beachHouse": {
+        "name": "Beach House",
+        "description": "Spacious family home right on the beach with breathtaking views"
+      },
+      "beachCottage": {
+        "name": "Beach Cottage",
+        "description": "Cozy cottage with private terrace, perfect for couples"
+      },
+      "duinLodge": {
+        "name": "Duin Lodge",
+        "description": "Modern design home in the dunes with luxury finishes"
+      }
+    },
+    "why": {
+      "title": "Why Ory aan Zee?",
+      "location": "Right by the sea",
+      "locationDesc": "All our homes are within walking distance of the beach",
+      "comfort": "Luxury comfort",
+      "comfortDesc": "Fully equipped homes with all amenities",
+      "service": "Personal service",
+      "serviceDesc": "We ensure a carefree holiday"
+    },
+    "area": {
+      "title": "Discover Egmond aan Zee",
+      "subtitle": "An authentic fishing village with the widest beaches in North Holland"
+    }
+  },
+  "property": {
+    "guests": "guests",
+    "bedrooms": "bedrooms",
+    "bathrooms": "bathrooms",
+    "perNight": "per night",
+    "from": "From",
+    "checkAvailability": "Check availability",
+    "amenities": "Amenities",
+    "description": "Description",
+    "location": "Location"
+  },
+  "booking": {
+    "title": "Book your stay",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Number of guests",
+    "total": "Total",
+    "nights": "nights",
+    "continue": "Continue",
+    "yourDetails": "Your details",
+    "payment": "Payment",
+    "confirmation": "Confirmation"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Have questions? We'd love to help!",
+    "name": "Name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "message": "Your message",
+    "send": "Send",
+    "success": "Thank you for your message! We will get back to you as soon as possible."
+  },
+  "footer": {
+    "tagline": "Ultimate enjoyment in Egmond aan Zee",
+    "quickLinks": "Quick links",
+    "contact": "Contact",
+    "followUs": "Follow us",
+    "rights": "All rights reserved"
+  }
+}

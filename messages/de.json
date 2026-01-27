@@ -1,0 +1,89 @@
+{
+  "common": {
+    "home": "Startseite",
+    "properties": "Ferienhäuser",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "blog": "Blog",
+    "book": "Buchen",
+    "bookNow": "Jetzt buchen",
+    "learnMore": "Mehr erfahren",
+    "viewAll": "Alle ansehen"
+  },
+  "home": {
+    "hero": {
+      "title": "Ultimativer Genuss in Egmond",
+      "subtitle": "Entdecken Sie unsere einzigartigen Ferienhäuser direkt am Meer",
+      "cta": "Unsere Häuser ansehen"
+    },
+    "properties": {
+      "title": "Unsere Ferienhäuser",
+      "subtitle": "Drei einzigartige Unterkünfte für einen unvergesslichen Urlaub",
+      "beachHouse": {
+        "name": "Beach House",
+        "description": "Geräumiges Familienhaus direkt am Strand mit atemberaubender Aussicht"
+      },
+      "beachCottage": {
+        "name": "Beach Cottage",
+        "description": "Gemütliches Cottage mit eigener Terrasse, perfekt für Paare"
+      },
+      "duinLodge": {
+        "name": "Duin Lodge",
+        "description": "Modernes Designhaus in den Dünen mit luxuriöser Ausstattung"
+      }
+    },
+    "why": {
+      "title": "Warum Ory aan Zee?",
+      "location": "Direkt am Meer",
+      "locationDesc": "Alle unsere Häuser sind nur wenige Gehminuten vom Strand entfernt",
+      "comfort": "Luxuriöser Komfort",
+      "comfortDesc": "Voll ausgestattete Häuser mit allen Annehmlichkeiten",
+      "service": "Persönlicher Service",
+      "serviceDesc": "Wir sorgen für einen sorglosen Urlaub"
+    },
+    "area": {
+      "title": "Entdecken Sie Egmond aan Zee",
+      "subtitle": "Ein authentisches Fischerdorf mit den breitesten Stränden Nordhollands"
+    }
+  },
+  "property": {
+    "guests": "Gäste",
+    "bedrooms": "Schlafzimmer",
+    "bathrooms": "Badezimmer",
+    "perNight": "pro Nacht",
+    "from": "Ab",
+    "checkAvailability": "Verfügbarkeit prüfen",
+    "amenities": "Ausstattung",
+    "description": "Beschreibung",
+    "location": "Lage"
+  },
+  "booking": {
+    "title": "Buchen Sie Ihren Aufenthalt",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Anzahl der Gäste",
+    "total": "Gesamt",
+    "nights": "Nächte",
+    "continue": "Weiter",
+    "yourDetails": "Ihre Daten",
+    "payment": "Zahlung",
+    "confirmation": "Bestätigung"
+  },
+  "contact": {
+    "title": "Kontaktieren Sie uns",
+    "subtitle": "Haben Sie Fragen? Wir helfen Ihnen gerne!",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefonnummer",
+    "message": "Ihre Nachricht",
+    "send": "Absenden",
+    "success": "Vielen Dank für Ihre Nachricht! Wir werden uns so schnell wie möglich bei Ihnen melden."
+  },
+  "footer": {
+    "tagline": "Ultimativer Genuss in Egmond aan Zee",
+    "quickLinks": "Schnelllinks",
+    "contact": "Kontakt",
+    "followUs": "Folgen Sie uns",
+    "rights": "Alle Rechte vorbehalten"
+  }
+}

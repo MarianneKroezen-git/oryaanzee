@@ -1,0 +1,89 @@
+{
+  "common": {
+    "home": "Home",
+    "properties": "Vakantiehuizen",
+    "about": "Over ons",
+    "contact": "Contact",
+    "blog": "Blog",
+    "book": "Boeken",
+    "bookNow": "Nu boeken",
+    "learnMore": "Meer informatie",
+    "viewAll": "Bekijk alles"
+  },
+  "home": {
+    "hero": {
+      "title": "Ultiem genieten in Egmond",
+      "subtitle": "Ontdek onze unieke vakantiehuizen direct aan zee",
+      "cta": "Bekijk onze huizen"
+    },
+    "properties": {
+      "title": "Onze vakantiehuizen",
+      "subtitle": "Drie unieke verblijven voor een onvergetelijke vakantie",
+      "beachHouse": {
+        "name": "Beach House",
+        "description": "Ruim familiehuis direct aan het strand met adembenemend uitzicht"
+      },
+      "beachCottage": {
+        "name": "Beach Cottage",
+        "description": "Knusse cottage met eigen terras, perfect voor stelletjes"
+      },
+      "duinLodge": {
+        "name": "Duin Lodge",
+        "description": "Modern design huis in de duinen met luxe afwerking"
+      }
+    },
+    "why": {
+      "title": "Waarom Ory aan Zee?",
+      "location": "Direct aan zee",
+      "locationDesc": "Al onze huizen liggen op loopafstand van het strand",
+      "comfort": "Luxe comfort",
+      "comfortDesc": "Volledig uitgeruste huizen met alle gemakken",
+      "service": "Persoonlijke service",
+      "serviceDesc": "Wij zorgen voor een zorgeloze vakantie"
+    },
+    "area": {
+      "title": "Ontdek Egmond aan Zee",
+      "subtitle": "Een authentiek vissersdorp met de breedste stranden van Noord-Holland"
+    }
+  },
+  "property": {
+    "guests": "gasten",
+    "bedrooms": "slaapkamers",
+    "bathrooms": "badkamers",
+    "perNight": "per nacht",
+    "from": "Vanaf",
+    "checkAvailability": "Beschikbaarheid bekijken",
+    "amenities": "Voorzieningen",
+    "description": "Beschrijving",
+    "location": "Locatie"
+  },
+  "booking": {
+    "title": "Boek uw verblijf",
+    "checkIn": "Inchecken",
+    "checkOut": "Uitchecken",
+    "guests": "Aantal gasten",
+    "total": "Totaal",
+    "nights": "nachten",
+    "continue": "Doorgaan",
+    "yourDetails": "Uw gegevens",
+    "payment": "Betaling",
+    "confirmation": "Bevestiging"
+  },
+  "contact": {
+    "title": "Neem contact op",
+    "subtitle": "Heeft u vragen? Wij helpen u graag!",
+    "name": "Naam",
+    "email": "E-mailadres",
+    "phone": "Telefoonnummer",
+    "message": "Uw bericht",
+    "send": "Versturen",
+    "success": "Bedankt voor uw bericht! We nemen zo snel mogelijk contact met u op."
+  },
+  "footer": {
+    "tagline": "Ultiem genieten in Egmond aan Zee",
+    "quickLinks": "Snelle links",
+    "contact": "Contact",
+    "followUs": "Volg ons",
+    "rights": "Alle rechten voorbehouden"
+  }
+}
