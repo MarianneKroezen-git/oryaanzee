@@ -75,7 +75,7 @@ const CONTENT = {
         {
           question: "Zijn huisdieren toegestaan?",
           answer:
-            "In sommige van onze huizen zijn huisdieren welkom. Neem contact met ons op voor de mogelijkheden.",
+            "Honden en andere huisdieren zijn helaas niet welkom in onze vakantiewoningen.",
         },
         {
           question: "Hoe ver is het strand?",
@@ -135,7 +135,7 @@ const CONTENT = {
         {
           question: "Sind Haustiere erlaubt?",
           answer:
-            "In einigen unserer Häuser sind Haustiere willkommen. Kontaktieren Sie uns für die Möglichkeiten.",
+            "Hunde und andere Haustiere sind in unseren Ferienunterkünften leider nicht gestattet.",
         },
         {
           question: "Wie weit ist der Strand?",
@@ -195,7 +195,7 @@ const CONTENT = {
         {
           question: "Are pets allowed?",
           answer:
-            "Pets are welcome in some of our properties. Contact us for the possibilities.",
+            "Unfortunately, dogs and other pets are not allowed in our holiday homes.",
         },
         {
           question: "How far is the beach?",
@@ -393,10 +393,10 @@ function ContactContent({
                         {content.info.phone}
                       </div>
                       <a
-                        href="tel:+31612345678"
+                        href="tel:+31614780803"
                         className="text-[#b8956b] hover:underline"
                       >
-                        +31 6 12345678
+                        06-147 80 803
                       </a>
                     </div>
                   </div>
@@ -410,9 +410,14 @@ function ContactContent({
                         {content.info.address}
                       </div>
                       <p className="text-gray-600">
-                        Egmond aan Zee
+                        <span className="font-medium text-gray-700 text-sm">Beach House & Beach Cottage</span>
                         <br />
-                        Noord-Holland, Nederland
+                        Boulevard Zuid 12, Egmond aan Zee
+                      </p>
+                      <p className="text-gray-600 mt-2">
+                        <span className="font-medium text-gray-700 text-sm">Duin Lodge</span>
+                        <br />
+                        Oude Schulpweg 20-Z, Egmond Binnen
                       </p>
                     </div>
                   </div>

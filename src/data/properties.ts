@@ -24,8 +24,10 @@ export interface LocalProperty {
   };
   address: string;
   guests: number;
+  maxAdults?: number;
   bedrooms: number;
   bathrooms: number;
+  petsAllowed: boolean;
   pricePerNight: number;
   pricePerNightMax: number;
   mainImage: string;
@@ -81,6 +83,7 @@ export const properties: LocalProperty[] = [
     guests: 8,
     bedrooms: 4,
     bathrooms: 4,
+    petsAllowed: false,
     pricePerNight: 200,
     pricePerNightMax: 300,
     mainImage: "/images/properties/beach-house/Beach-House-Beach-Cottage.jpg",
@@ -162,13 +165,17 @@ export const properties: LocalProperty[] = [
       { nl: "Privé laadpaal", de: "Private Ladestation", en: "Private EV charger" },
       { nl: "Vaatwasser", de: "Geschirrspüler", en: "Dishwasher" },
       { nl: "Wasmachine & droger", de: "Waschmaschine & Trockner", en: "Washer & dryer" },
-      { nl: "Jura koffiemachine", de: "Jura Kaffeemaschine", en: "Jura coffee machine" },
+      { nl: "Jura koffiemachine (bonen aanwezig)", de: "Jura Kaffeemaschine (Bohnen vorhanden)", en: "Jura coffee machine (beans provided)" },
       { nl: "Quooker", de: "Quooker", en: "Quooker" },
       { nl: "Wijnklimaatkast", de: "Weinklimaschrank", en: "Wine fridge" },
+      { nl: "Weber BBQ (zelf kolen meenemen)", de: "Weber Grill (Kohle selbst mitbringen)", en: "Weber BBQ (bring your own charcoal)" },
       { nl: "Smart TV", de: "Smart TV", en: "Smart TV" },
       { nl: "Harman Kardon speaker", de: "Harman Kardon Lautsprecher", en: "Harman Kardon speaker" },
       { nl: "Parkeren (3 auto's)", de: "Parken (3 Autos)", en: "Parking (3 cars)" },
       { nl: "Babybed & kinderstoel", de: "Babybett & Hochstuhl", en: "Baby bed & high chair" },
+      { nl: "Speelgoed (Lego, Kapla, Uno, Rummikub)", de: "Spielzeug (Lego, Kapla, Uno, Rummikub)", en: "Toys (Lego, Kapla, Uno, Rummikub)" },
+      { nl: "Parasol & tuinkussens", de: "Sonnenschirm & Gartenkissen", en: "Parasol & garden cushions" },
+      { nl: "Neptune matrassen", de: "Neptune Matratzen", en: "Neptune mattresses" },
     ],
     pricing: {
       cleaningFee: 150,
@@ -202,8 +209,10 @@ export const properties: LocalProperty[] = [
     },
     address: "Boulevard Zuid 12, Egmond aan Zee",
     guests: 4,
+    maxAdults: 2,
     bedrooms: 2,
     bathrooms: 1,
+    petsAllowed: false,
     pricePerNight: 140,
     pricePerNightMax: 200,
     mainImage: "/images/properties/beach-cottage/Beach Cottage voorkant terras kopie.jpg",
@@ -285,10 +294,14 @@ export const properties: LocalProperty[] = [
       { nl: "Gedeelde wasmachine & droger", de: "Gemeinsame Waschmaschine & Trockner", en: "Shared washer & dryer" },
       { nl: "Nespresso", de: "Nespresso", en: "Nespresso" },
       { nl: "Quooker", de: "Quooker", en: "Quooker" },
+      { nl: "Kleine Weber BBQ (zelf kolen meenemen)", de: "Kleiner Weber Grill (Kohle selbst mitbringen)", en: "Small Weber BBQ (bring your own charcoal)" },
       { nl: "Smart TV", de: "Smart TV", en: "Smart TV" },
       { nl: "Harman Kardon speaker", de: "Harman Kardon Lautsprecher", en: "Harman Kardon speaker" },
       { nl: "Parkeren (2 auto's)", de: "Parken (2 Autos)", en: "Parking (2 cars)" },
       { nl: "Babybed & kinderstoel", de: "Babybett & Hochstuhl", en: "Baby bed & high chair" },
+      { nl: "Speelgoed (Lego, Kapla, Uno, Rummikub)", de: "Spielzeug (Lego, Kapla, Uno, Rummikub)", en: "Toys (Lego, Kapla, Uno, Rummikub)" },
+      { nl: "Parasol & tuinkussens", de: "Sonnenschirm & Gartenkissen", en: "Parasol & garden cushions" },
+      { nl: "Neptune matrassen", de: "Neptune Matratzen", en: "Neptune mattresses" },
     ],
     pricing: {
       cleaningFee: 70,
@@ -324,6 +337,7 @@ export const properties: LocalProperty[] = [
     guests: 8,
     bedrooms: 4,
     bathrooms: 3,
+    petsAllowed: false,
     pricePerNight: 200,
     pricePerNightMax: 300,
     mainImage: "/images/properties/duin-lodge/Duin Lodge voorkant parasol.jpg",
@@ -359,7 +373,7 @@ export const properties: LocalProperty[] = [
       nl: [
         "500m² privétuin met ligbedden en loungebank",
         "Direct naast trouwlocatie Nieuw Westert",
-        "2km van strand (10 min fietsen door de duinen)",
+        "2km van strand (10 min fietsen door de duinen, fietsverhuur met bezorging beschikbaar)",
         "Parkeren voor 3 auto's op eigen terrein",
         "Sfeervolle pelletkachel (pellets inclusief)",
         "BBQ en vuurschaal",
@@ -373,7 +387,7 @@ export const properties: LocalProperty[] = [
       de: [
         "500m² privater Garten mit Liegebetten und Loungesofa",
         "Direkt neben Hochzeitslocation Nieuw Westert",
-        "2km vom Strand (10 Min. Radfahren durch die Dünen)",
+        "2km vom Strand (10 Min. Radfahren durch die Dünen, Fahrradverleih mit Lieferung verfügbar)",
         "Parken für 3 Autos auf eigenem Gelände",
         "Gemütlicher Pelletofen (Pellets inklusive)",
         "Grill und Feuerschale",
@@ -387,7 +401,7 @@ export const properties: LocalProperty[] = [
       en: [
         "500m² private garden with sun loungers and lounge sofa",
         "Right next to wedding venue Nieuw Westert",
-        "2km from beach (10 min cycling through the dunes)",
+        "2km from beach (10 min cycling through the dunes, bike rental with delivery available)",
         "Parking for 3 cars on-site",
         "Cozy pellet stove (pellets included)",
         "BBQ and fire pit",
@@ -405,13 +419,16 @@ export const properties: LocalProperty[] = [
       { nl: "BBQ", de: "Grill", en: "BBQ" },
       { nl: "Vuurschaal", de: "Feuerschale", en: "Fire pit" },
       { nl: "Vaatwasser", de: "Geschirrspüler", en: "Dishwasher" },
-      { nl: "Wasmachine & droger", de: "Waschmaschine & Trockner", en: "Washer & dryer" },
+      { nl: "Wasmachine", de: "Waschmaschine", en: "Washing machine" },
       { nl: "Nespresso & filterkoffie", de: "Nespresso & Filterkaffee", en: "Nespresso & filter coffee" },
       { nl: "Smart TV", de: "Smart TV", en: "Smart TV" },
       { nl: "Harman Kardon speaker", de: "Harman Kardon Lautsprecher", en: "Harman Kardon speaker" },
       { nl: "Parkeren (3 auto's)", de: "Parken (3 Autos)", en: "Parking (3 cars)" },
       { nl: "Trampoline", de: "Trampolin", en: "Trampoline" },
       { nl: "Babybed & kinderstoel", de: "Babybett & Hochstuhl", en: "Baby bed & high chair" },
+      { nl: "Speelgoed (Lego, Kapla, Uno, Rummikub)", de: "Spielzeug (Lego, Kapla, Uno, Rummikub)", en: "Toys (Lego, Kapla, Uno, Rummikub)" },
+      { nl: "Parasol, bergkist & 2 ligbedden", de: "Sonnenschirm, Aufbewahrungstruhe & 2 Liegen", en: "Parasol, storage chest & 2 sun loungers" },
+      { nl: "Neptune matrassen", de: "Neptune Matratzen", en: "Neptune mattresses" },
     ],
     pricing: {
       cleaningFee: 150,

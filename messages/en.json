@@ -79,6 +79,21 @@
     "send": "Send",
     "success": "Thank you for your message! We will get back to you as soon as possible."
   },
+  "policies": {
+    "title": "Policies & Terms",
+    "subtitle": "Read our terms, cancellation policy and the RECRON conditions that apply to all bookings at Ory aan Zee.",
+    "cancellation": "Cancellation Policy",
+    "recron": "RECRON Conditions for Holiday Accommodations",
+    "recronIntro": "The RECRON conditions were established in consultation with the Dutch Consumers' Association and the ANWB, within the framework of the Coordination Group for Self-Regulation of the Social and Economic Council, and came into effect on 1 July 2016.",
+    "covid": "Additional conditions regarding COVID-19 or similar situations",
+    "disclaimer": "The original Dutch text is legally binding. The summary below is provided for your convenience only.",
+    "summary": "Summary",
+    "cancellationSummary": "Cancellation fees depend on how far in advance you cancel: more than 3 months before arrival: 15% of the agreed price; 3 to 2 months: 50%; 2 to 1 month: 75%; within 1 month: 90%; on the day of arrival: 100%. If a replacement guest is found with the owner's written consent, costs may be refunded proportionally after deduction of administration fees.",
+    "covidSummary": "If government measures restrict or prohibit stays in Egmond, we will contact you and offer to reschedule free of charge. If you choose not to travel for personal reasons, the standard cancellation conditions apply. Guests are responsible for arranging their own travel and cancellation insurance.",
+    "recronSummary": "The RECRON conditions cover: definitions, agreement content, duration, pricing, payment terms, cancellation fees, use by third parties, early departure, termination by the operator, regulations, maintenance, liability (max €455,000), dispute resolution, compliance guarantee, and amendments. These are standard Dutch recreation industry conditions.",
+    "showOriginal": "Show original Dutch text",
+    "hideOriginal": "Hide original Dutch text"
+  },
   "footer": {
     "tagline": "Ultimate enjoyment in Egmond aan Zee",
     "quickLinks": "Quick links",

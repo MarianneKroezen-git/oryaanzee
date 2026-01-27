@@ -44,8 +44,8 @@ export function Header() {
           <Image
             src="/images/logo/logo-white.jpg"
             alt="Ory aan Zee"
-            width={50}
-            height={50}
+            width={90}
+            height={90}
             className="rounded"
           />
           <span className="text-xl font-medium text-[#b8956b] hidden sm:block">
@@ -102,53 +102,83 @@ export function Header() {
                 <span className="sr-only">Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px]">
+            <SheetContent side="right" className="w-[320px] bg-[#f9f7f4] p-0">
               <SheetTitle className="sr-only">Navigatie menu</SheetTitle>
-              <div className="flex flex-col gap-6 mt-8">
-                <nav className="flex flex-col gap-4">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.key}
-                      href={getLocalizedHref(item.href)}
-                      onClick={() => setIsOpen(false)}
-                      className="text-lg font-medium text-gray-700 hover:text-[#b8956b] transition-colors"
-                    >
-                      {t(item.key)}
-                    </Link>
-                  ))}
+              <div className="flex flex-col h-full">
+                {/* Logo / Brand */}
+                <div className="flex items-center gap-3 px-8 pt-8 pb-6">
+                  <Image
+                    src="/images/logo/logo-white.jpg"
+                    alt="Ory aan Zee"
+                    width={40}
+                    height={40}
+                    className="rounded"
+                  />
+                  <span className="text-lg font-medium text-[#b8956b]">
+                    Ory aan Zee
+                  </span>
+                </div>
+
+                {/* Navigation */}
+                <nav className="flex flex-col px-8">
+                  {navigation.map((item) => {
+                    const href = getLocalizedHref(item.href);
+                    const isActive =
+                      pathname === href ||
+                      (item.href !== "" && pathname.startsWith(href));
+                    return (
+                      <Link
+                        key={item.key}
+                        href={href}
+                        onClick={() => setIsOpen(false)}
+                        className={`py-3 text-[17px] font-medium border-b border-gray-200/60 transition-colors ${
+                          isActive
+                            ? "text-[#b8956b]"
+                            : "text-gray-700 hover:text-[#b8956b]"
+                        }`}
+                      >
+                        {t(item.key)}
+                      </Link>
+                    );
+                  })}
                 </nav>
 
-                {/* Mobile Language Switcher */}
-                <div className="pt-4 border-t">
-                  <p className="text-sm text-gray-500 mb-2">Taal / Language</p>
-                  <div className="flex gap-2">
+                {/* Spacer */}
+                <div className="mt-auto" />
+
+                {/* Language Switcher */}
+                <div className="px-8 pb-4">
+                  <div className="flex items-center gap-2">
                     {locales.map((loc) => (
                       <button
                         key={loc}
                         onClick={() => switchLocale(loc)}
-                        className={`px-3 py-2 rounded-md text-sm ${
+                        className={`rounded-full px-4 py-2 text-sm tracking-wide transition-all ${
                           locale === loc
-                            ? "bg-[#f9f7f4] text-[#b8956b] font-medium"
-                            : "bg-gray-100 text-gray-600"
+                            ? "bg-[#b8956b] text-white font-medium shadow-sm"
+                            : "bg-white text-gray-500 hover:text-gray-700 border border-gray-200"
                         }`}
                       >
-                        {localeNames[loc]}
+                        {loc.toUpperCase()}
                       </button>
                     ))}
                   </div>
                 </div>
 
-                <Button
-                  asChild
-                  className="mt-4 bg-[#b8956b] hover:bg-[#a07d5a] text-white"
-                >
-                  <Link
-                    href={getLocalizedHref("/boeken")}
-                    onClick={() => setIsOpen(false)}
+                {/* Book Now */}
+                <div className="px-8 pb-8">
+                  <Button
+                    asChild
+                    className="w-full rounded-xl bg-[#b8956b] hover:bg-[#a07d5a] text-white text-base py-6"
                   >
-                    {t("bookNow")}
-                  </Link>
-                </Button>
+                    <Link
+                      href={getLocalizedHref("/boeken")}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {t("bookNow")}
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>

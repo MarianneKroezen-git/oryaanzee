@@ -3,6 +3,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 
+export type StayType = "weekend" | "midweek" | "week";
+
 interface AvailabilityPeriod {
   StartDate: string;
   EndDate: string;
@@ -19,6 +21,7 @@ interface AvailabilityCalendarProps {
   unavailableDates?: Date[];
   minStay?: number;
   locale?: string;
+  stayType?: StayType | null;
 }
 
 const WEEKDAYS = {
@@ -33,6 +36,71 @@ const MONTHS = {
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 };
 
+const LEGEND_LABELS = {
+  nl: { selected: "Geselecteerd", stay: "Uw verblijf", unavailable: "Niet beschikbaar", changeover: "Wisseldag" },
+  de: { selected: "Ausgewählt", stay: "Ihr Aufenthalt", unavailable: "Nicht verfügbar", changeover: "Wechseltag" },
+  en: { selected: "Selected", stay: "Your stay", unavailable: "Not available", changeover: "Changeover day" },
+};
+
+const MIN_STAY_LABELS = {
+  nl: "nachten",
+  de: "Nächte",
+  en: "nights",
+};
+
+function isChangeoverDay(date: Date): boolean {
+  const day = date.getDay();
+  return day === 1 || day === 5;
+}
+
+function isValidStartDate(date: Date, stayType: StayType): boolean {
+  const day = date.getDay();
+  switch (stayType) {
+    case "weekend":
+      return day === 5;
+    case "midweek":
+      return day === 1;
+    case "week":
+      return day === 1 || day === 5;
+  }
+}
+
+function calculateEndDate(startDate: Date, stayType: StayType): Date {
+  const end = new Date(startDate);
+  switch (stayType) {
+    case "weekend":
+      end.setDate(end.getDate() + 3);
+      break;
+    case "midweek":
+      end.setDate(end.getDate() + 4);
+      break;
+    case "week":
+      end.setDate(end.getDate() + 7);
+      break;
+  }
+  return end;
+}
+
+function generateCalendarDays(year: number, month: number): (Date | null)[] {
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+
+  let startOffset = firstDay.getDay() - 1;
+  if (startOffset < 0) startOffset = 6;
+
+  const days: (Date | null)[] = [];
+
+  for (let i = 0; i < startOffset; i++) {
+    days.push(null);
+  }
+
+  for (let i = 1; i <= lastDay.getDate(); i++) {
+    days.push(new Date(year, month, i));
+  }
+
+  return days;
+}
+
 export function AvailabilityCalendar({
   selectedStartDate,
   selectedEndDate,
@@ -41,6 +109,7 @@ export function AvailabilityCalendar({
   unavailableDates = [],
   minStay = 2,
   locale = "nl",
+  stayType = null,
 }: AvailabilityCalendarProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
@@ -49,15 +118,20 @@ export function AvailabilityCalendar({
 
   const weekdays = WEEKDAYS[locale as keyof typeof WEEKDAYS] || WEEKDAYS.nl;
   const months = MONTHS[locale as keyof typeof MONTHS] || MONTHS.nl;
+  const legendLabels = LEGEND_LABELS[locale as keyof typeof LEGEND_LABELS] || LEGEND_LABELS.nl;
+  const nightsLabel = MIN_STAY_LABELS[locale as keyof typeof MIN_STAY_LABELS] || MIN_STAY_LABELS.nl;
 
-  // Fetch availability from Reflex Holiday API
+  // The second month shown
+  const nextMonth = useMemo(() => {
+    return new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+  }, [currentMonth]);
+
   useEffect(() => {
     if (!reflexHolidayId) return;
 
     const fetchAvailability = async () => {
       setIsLoading(true);
       try {
-        // Fetch availability for the next 12 months
         const startDate = new Date();
         const endDate = new Date();
         endDate.setMonth(endDate.getMonth() + 12);
@@ -80,36 +154,18 @@ export function AvailabilityCalendar({
     fetchAvailability();
   }, [reflexHolidayId]);
 
-  // Generate calendar days for current month
-  const calendarDays = useMemo(() => {
-    const year = currentMonth.getFullYear();
-    const month = currentMonth.getMonth();
+  const calendarDaysMonth1 = useMemo(
+    () => generateCalendarDays(currentMonth.getFullYear(), currentMonth.getMonth()),
+    [currentMonth]
+  );
 
-    const firstDay = new Date(year, month, 1);
-    const lastDay = new Date(year, month + 1, 0);
+  const calendarDaysMonth2 = useMemo(
+    () => generateCalendarDays(nextMonth.getFullYear(), nextMonth.getMonth()),
+    [nextMonth]
+  );
 
-    // Adjust for Monday start (0 = Monday, 6 = Sunday)
-    let startOffset = firstDay.getDay() - 1;
-    if (startOffset < 0) startOffset = 6;
-
-    const days: (Date | null)[] = [];
-
-    // Add empty cells for days before the first of the month
-    for (let i = 0; i < startOffset; i++) {
-      days.push(null);
-    }
-
-    // Add all days of the month
-    for (let i = 1; i <= lastDay.getDate(); i++) {
-      days.push(new Date(year, month, i));
-    }
-
-    return days;
-  }, [currentMonth]);
-
-  // Check if a date is available based on Reflex Holiday periods
   const isDateInAvailablePeriod = (date: Date) => {
-    if (availabilityPeriods.length === 0) return true; // No data yet, show as available
+    if (availabilityPeriods.length === 0) return true;
 
     return availabilityPeriods.some((period) => {
       const periodStart = new Date(period.StartDate);
@@ -120,19 +176,16 @@ export function AvailabilityCalendar({
     });
   };
 
-  // Check if a date is unavailable
   const isUnavailable = (date: Date) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     if (date < today) return true;
 
-    // Check manual unavailable dates
     if (unavailableDates.some((d) => d.toDateString() === date.toDateString())) {
       return true;
     }
 
-    // If we have Reflex Holiday data, check if date is in an available period
     if (reflexHolidayId && availabilityPeriods.length > 0) {
       return !isDateInAvailablePeriod(date);
     }
@@ -140,44 +193,51 @@ export function AvailabilityCalendar({
     return false;
   };
 
-  // Check if date is in selected range
+  const isClickable = (date: Date) => {
+    if (isUnavailable(date)) return false;
+    if (stayType) {
+      return isValidStartDate(date, stayType);
+    }
+    return true;
+  };
+
   const isInRange = (date: Date) => {
     if (!selectedStartDate) return false;
 
-    const endDate = selectedEndDate || hoverDate;
-    if (!endDate) return false;
+    const end = selectedEndDate || (stayType && hoverDate ? calculateEndDate(hoverDate, stayType) : hoverDate);
+    if (!end) return false;
 
-    const start = selectedStartDate < endDate ? selectedStartDate : endDate;
-    const end = selectedStartDate < endDate ? endDate : selectedStartDate;
+    const start = selectedStartDate < end ? selectedStartDate : end;
+    const rangeEnd = selectedStartDate < end ? end : selectedStartDate;
 
-    return date > start && date < end;
+    return date > start && date < rangeEnd;
   };
 
-  // Check if date is start or end of selection
   const isStartDate = (date: Date) =>
     selectedStartDate && date.toDateString() === selectedStartDate.toDateString();
 
   const isEndDate = (date: Date) =>
     selectedEndDate && date.toDateString() === selectedEndDate.toDateString();
 
-  // Handle date click
   const handleDateClick = (date: Date) => {
-    if (isUnavailable(date)) return;
+    if (!isClickable(date)) return;
 
-    if (!selectedStartDate || selectedEndDate) {
-      // Start new selection
-      onDateSelect(date, null);
+    if (stayType) {
+      const end = calculateEndDate(date, stayType);
+      onDateSelect(date, end);
     } else {
-      // Complete selection
-      if (date < selectedStartDate) {
-        onDateSelect(date, selectedStartDate);
+      if (!selectedStartDate || selectedEndDate) {
+        onDateSelect(date, null);
       } else {
-        onDateSelect(selectedStartDate, date);
+        if (date < selectedStartDate) {
+          onDateSelect(date, selectedStartDate);
+        } else {
+          onDateSelect(selectedStartDate, date);
+        }
       }
     }
   };
 
-  // Navigate months
   const goToPreviousMonth = () => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1));
   };
@@ -186,12 +246,88 @@ export function AvailabilityCalendar({
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1));
   };
 
-  // Can't go to past months
   const canGoPrevious = () => {
     const today = new Date();
     return currentMonth.getFullYear() > today.getFullYear() ||
            (currentMonth.getFullYear() === today.getFullYear() && currentMonth.getMonth() > today.getMonth());
   };
+
+  // Render a single month grid
+  const renderMonthGrid = (monthDate: Date, days: (Date | null)[], monthKey: string) => (
+    <div>
+      {/* Month title */}
+      <h3 className="text-base font-medium text-gray-800 text-center mb-4">
+        {months[monthDate.getMonth()]} {monthDate.getFullYear()}
+      </h3>
+
+      {/* Weekday headers */}
+      <div className="grid grid-cols-7 gap-1 mb-2">
+        {weekdays.map((day, i) => (
+          <div
+            key={`${monthKey}-${day}-${i}`}
+            className="text-center text-sm font-medium text-gray-500 py-1"
+          >
+            {day}
+          </div>
+        ))}
+      </div>
+
+      {/* Calendar grid */}
+      <div className="grid grid-cols-7 gap-1">
+        {days.map((date, index) => {
+          if (!date) {
+            return <div key={`${monthKey}-empty-${index}`} className="aspect-square" />;
+          }
+
+          const unavailable = isUnavailable(date);
+          const clickable = isClickable(date);
+          const changeover = isChangeoverDay(date);
+          const inRange = isInRange(date);
+          const isStart = isStartDate(date);
+          const isEnd = isEndDate(date);
+          const isSelected = isStart || isEnd;
+          const dimmed = stayType && !unavailable && !clickable && !isSelected && !inRange;
+
+          return (
+            <button
+              key={date.toISOString()}
+              onClick={() => handleDateClick(date)}
+              onMouseEnter={() => clickable && setHoverDate(date)}
+              onMouseLeave={() => setHoverDate(null)}
+              disabled={unavailable || !!dimmed}
+              className={`
+                aspect-square flex flex-col items-center justify-center text-base rounded-lg
+                transition-all duration-150 relative
+                ${unavailable
+                  ? "text-gray-300 cursor-not-allowed line-through"
+                  : dimmed
+                    ? "text-gray-300 cursor-default"
+                    : "hover:bg-[#b8956b]/10 cursor-pointer"
+                }
+                ${isSelected
+                  ? "bg-[#b8956b] text-white font-medium hover:bg-[#a07d5a]"
+                  : ""
+                }
+                ${inRange && !isSelected
+                  ? "bg-[#b8956b]/20 text-gray-800"
+                  : ""
+                }
+                ${!unavailable && !dimmed && !isSelected && !inRange
+                  ? "text-gray-700"
+                  : ""
+                }
+              `}
+            >
+              {date.getDate()}
+              {changeover && !unavailable && !isSelected && stayType && (
+                <span className="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-[#b8956b]" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 relative">
@@ -202,7 +338,7 @@ export function AvailabilityCalendar({
         </div>
       )}
 
-      {/* Header with month navigation */}
+      {/* Navigation */}
       <div className="flex items-center justify-between mb-6">
         <button
           onClick={goToPreviousMonth}
@@ -213,9 +349,11 @@ export function AvailabilityCalendar({
           <ChevronLeft className="w-5 h-5 text-gray-600" />
         </button>
 
-        <h3 className="text-lg font-medium text-gray-800">
-          {months[currentMonth.getMonth()]} {currentMonth.getFullYear()}
+        {/* Show combined title on mobile only */}
+        <h3 className="text-lg font-medium text-gray-800 md:hidden">
+          {months[currentMonth.getMonth()].substring(0, 3)} – {months[nextMonth.getMonth()].substring(0, 3)} {nextMonth.getFullYear()}
         </h3>
+        <div className="hidden md:block" />
 
         <button
           onClick={goToNextMonth}
@@ -226,85 +364,40 @@ export function AvailabilityCalendar({
         </button>
       </div>
 
-      {/* Weekday headers */}
-      <div className="grid grid-cols-7 gap-1 mb-2">
-        {weekdays.map((day) => (
-          <div
-            key={day}
-            className="text-center text-sm font-medium text-gray-500 py-2"
-          >
-            {day}
-          </div>
-        ))}
-      </div>
-
-      {/* Calendar grid */}
-      <div className="grid grid-cols-7 gap-1">
-        {calendarDays.map((date, index) => {
-          if (!date) {
-            return <div key={`empty-${index}`} className="aspect-square" />;
-          }
-
-          const unavailable = isUnavailable(date);
-          const inRange = isInRange(date);
-          const isStart = isStartDate(date);
-          const isEnd = isEndDate(date);
-          const isSelected = isStart || isEnd;
-
-          return (
-            <button
-              key={date.toISOString()}
-              onClick={() => handleDateClick(date)}
-              onMouseEnter={() => !unavailable && setHoverDate(date)}
-              onMouseLeave={() => setHoverDate(null)}
-              disabled={unavailable}
-              className={`
-                aspect-square flex items-center justify-center text-sm rounded-lg
-                transition-all duration-150
-                ${unavailable
-                  ? "text-gray-300 cursor-not-allowed line-through"
-                  : "hover:bg-[#b8956b]/10 cursor-pointer"
-                }
-                ${isSelected
-                  ? "bg-[#b8956b] text-white font-medium hover:bg-[#a07d5a]"
-                  : ""
-                }
-                ${inRange && !isSelected
-                  ? "bg-[#b8956b]/20 text-gray-800"
-                  : ""
-                }
-                ${!unavailable && !isSelected && !inRange
-                  ? "text-gray-700"
-                  : ""
-                }
-              `}
-            >
-              {date.getDate()}
-            </button>
-          );
-        })}
+      {/* Two-month grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {renderMonthGrid(currentMonth, calendarDaysMonth1, "m1")}
+        {renderMonthGrid(nextMonth, calendarDaysMonth2, "m2")}
       </div>
 
       {/* Legend */}
       <div className="mt-6 pt-4 border-t border-gray-100 flex flex-wrap gap-4 text-xs text-gray-500">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-[#b8956b]" />
-          <span>Geselecteerd</span>
+          <span>{legendLabels.selected}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-[#b8956b]/20" />
-          <span>Uw verblijf</span>
+          <span>{legendLabels.stay}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-gray-100 text-gray-300 flex items-center justify-center text-[10px] line-through">12</div>
-          <span>Niet beschikbaar</span>
+          <span>{legendLabels.unavailable}</span>
         </div>
+        {stayType && (
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded bg-white border border-gray-200 flex items-center justify-center">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#b8956b]" />
+            </div>
+            <span>{legendLabels.changeover}</span>
+          </div>
+        )}
       </div>
 
       {/* Min stay notice */}
       {minStay > 1 && (
         <p className="mt-4 text-xs text-gray-500 text-center">
-          Minimaal {minStay} nachten
+          Minimaal {minStay} {nightsLabel}
         </p>
       )}
     </div>

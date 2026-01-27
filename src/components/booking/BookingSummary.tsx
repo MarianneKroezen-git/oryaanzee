@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Calendar, Users, Moon, Check } from "lucide-react";
+import { Calendar, Users, Moon, Check, Tag } from "lucide-react";
 import type { LocalProperty } from "@/data/properties";
+import type { StayType } from "./AvailabilityCalendar";
 
 interface BookingSummaryProps {
   property: LocalProperty;
@@ -12,6 +13,7 @@ interface BookingSummaryProps {
   children: number;
   babies: number;
   locale?: string;
+  stayType?: StayType | null;
 }
 
 const LABELS = {
@@ -31,6 +33,10 @@ const LABELS = {
     total: "Totaal",
     selectDates: "Selecteer uw data",
     perNight: "per nacht",
+    stayType: "Verblijf",
+    weekend: "Weekend (vr - ma)",
+    midweek: "Midweek (ma - vr)",
+    week: "Week (7 nachten)",
   },
   de: {
     yourBooking: "Ihre Buchung",
@@ -48,6 +54,10 @@ const LABELS = {
     total: "Gesamt",
     selectDates: "Wählen Sie Ihre Daten",
     perNight: "pro Nacht",
+    stayType: "Aufenthalt",
+    weekend: "Wochenende (Fr - Mo)",
+    midweek: "Kurzwoche (Mo - Fr)",
+    week: "Woche (7 Nächte)",
   },
   en: {
     yourBooking: "Your booking",
@@ -65,6 +75,10 @@ const LABELS = {
     total: "Total",
     selectDates: "Select your dates",
     perNight: "per night",
+    stayType: "Stay",
+    weekend: "Weekend (Fri - Mon)",
+    midweek: "Midweek (Mon - Fri)",
+    week: "Week (7 nights)",
   },
 };
 
@@ -90,6 +104,7 @@ export function BookingSummary({
   children,
   babies,
   locale = "nl",
+  stayType = null,
 }: BookingSummaryProps) {
   const labels = LABELS[locale as keyof typeof LABELS] || LABELS.nl;
   const totalGuests = adults + children + babies;
@@ -143,6 +158,15 @@ export function BookingSummary({
               {endDate ? formatDate(endDate, locale) : "—"}
             </span>
           </div>
+          {stayType && (
+            <div className="flex items-center gap-3 text-sm">
+              <Tag className="w-4 h-4 text-[#b8956b]" />
+              <span className="text-gray-500">{labels.stayType}:</span>
+              <span className="font-medium text-gray-800">
+                {labels[stayType]}
+              </span>
+            </div>
+          )}
           <div className="flex items-center gap-3 text-sm">
             <Users className="w-4 h-4 text-[#b8956b]" />
             <span className="text-gray-500">{labels.guests}:</span>

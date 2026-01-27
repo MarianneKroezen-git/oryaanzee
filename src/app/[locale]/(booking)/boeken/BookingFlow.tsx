@@ -10,6 +10,7 @@ import {
   BookingSummary,
   ContactForm,
   type ContactFormData,
+  type StayType,
 } from "@/components/booking";
 import type { LocalProperty } from "@/data/properties";
 
@@ -45,8 +46,15 @@ const LABELS = {
     confirmationMessage: "Wij hebben uw boekingsaanvraag ontvangen en nemen zo snel mogelijk contact met u op om de beschikbaarheid te bevestigen.",
     bookingDetails: "Boekingsgegevens",
     backToHome: "Terug naar home",
-    selectDatesFirst: "Selecteer eerst uw aankomst- en vertrekdatum",
+    selectDatesFirst: "Selecteer uw verblijfstype en aankomstdatum",
     minimumStay: "Minimaal 2 nachten",
+    stayTypeLabel: "Verblijfstype",
+    weekend: "Weekend",
+    midweek: "Midweek",
+    week: "Week",
+    weekendDesc: "vr → ma (3 nachten)",
+    midweekDesc: "ma → vr (4 nachten)",
+    weekDesc: "7 nachten",
   },
   de: {
     title: "Buchen Sie Ihren Aufenthalt",
@@ -69,8 +77,15 @@ const LABELS = {
     confirmationMessage: "Wir haben Ihre Buchungsanfrage erhalten und werden uns so schnell wie möglich mit Ihnen in Verbindung setzen.",
     bookingDetails: "Buchungsdetails",
     backToHome: "Zurück zur Startseite",
-    selectDatesFirst: "Wählen Sie zuerst Ihr An- und Abreisedatum",
+    selectDatesFirst: "Wählen Sie Ihren Aufenthaltstyp und Anreisedatum",
     minimumStay: "Mindestens 2 Nächte",
+    stayTypeLabel: "Aufenthaltstyp",
+    weekend: "Wochenende",
+    midweek: "Kurzwoche",
+    week: "Woche",
+    weekendDesc: "Fr → Mo (3 Nächte)",
+    midweekDesc: "Mo → Fr (4 Nächte)",
+    weekDesc: "7 Nächte",
   },
   en: {
     title: "Book your stay",
@@ -93,8 +108,15 @@ const LABELS = {
     confirmationMessage: "We have received your booking request and will contact you as soon as possible to confirm availability.",
     bookingDetails: "Booking details",
     backToHome: "Back to home",
-    selectDatesFirst: "First select your check-in and check-out date",
+    selectDatesFirst: "Select your stay type and arrival date",
     minimumStay: "Minimum 2 nights",
+    stayTypeLabel: "Stay type",
+    weekend: "Weekend",
+    midweek: "Midweek",
+    week: "Week",
+    weekendDesc: "Fri → Mon (3 nights)",
+    midweekDesc: "Mon → Fri (4 nights)",
+    weekDesc: "7 nights",
   },
 };
 
@@ -115,6 +137,7 @@ export function BookingFlow({ locale, properties, initialPropertySlug }: Booking
   const [selectedPropertySlug, setSelectedPropertySlug] = useState<string | null>(
     initialPropertySlug || null
   );
+  const [stayType, setStayType] = useState<StayType | null>(null);
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [adults, setAdults] = useState(2);
@@ -183,6 +206,7 @@ export function BookingFlow({ locale, properties, initialPropertySlug }: Booking
 
       console.log("Booking data:", {
         property: selectedProperty,
+        stayType,
         startDate,
         endDate,
         adults,
@@ -377,6 +401,40 @@ export function BookingFlow({ locale, properties, initialPropertySlug }: Booking
                   {labels.selectDates}
                 </h2>
                 <p className="text-gray-500 text-sm mb-6">{labels.selectDatesFirst}</p>
+
+                {/* Stay type selector */}
+                <div className="mb-6">
+                  <p className="text-sm font-medium text-gray-700 mb-3">{labels.stayTypeLabel}</p>
+                  <div className="flex gap-2">
+                    {([
+                      { type: "weekend" as StayType, label: labels.weekend, desc: labels.weekendDesc },
+                      { type: "midweek" as StayType, label: labels.midweek, desc: labels.midweekDesc },
+                      { type: "week" as StayType, label: labels.week, desc: labels.weekDesc },
+                    ]).map(({ type, label, desc }) => (
+                      <button
+                        key={type}
+                        onClick={() => {
+                          setStayType(type);
+                          setStartDate(null);
+                          setEndDate(null);
+                        }}
+                        className={`
+                          flex-1 px-4 py-3 rounded-xl text-center transition-all border
+                          ${stayType === type
+                            ? "bg-[#b8956b] text-white border-[#b8956b]"
+                            : "bg-white text-gray-700 border-gray-200 hover:border-[#b8956b]/50"
+                          }
+                        `}
+                      >
+                        <span className="block text-sm font-medium">{label}</span>
+                        <span className={`block text-xs mt-0.5 ${stayType === type ? "text-white/80" : "text-gray-400"}`}>
+                          {desc}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <AvailabilityCalendar
                   selectedStartDate={startDate}
                   selectedEndDate={endDate}
@@ -385,8 +443,9 @@ export function BookingFlow({ locale, properties, initialPropertySlug }: Booking
                     setEndDate(end);
                   }}
                   reflexHolidayId={selectedProperty?.reflexHolidayId}
-                  minStay={2}
+                  minStay={stayType === "weekend" ? 3 : stayType === "midweek" ? 4 : stayType === "week" ? 7 : 2}
                   locale={locale}
+                  stayType={stayType}
                 />
               </div>
             )}
@@ -471,6 +530,7 @@ export function BookingFlow({ locale, properties, initialPropertySlug }: Booking
                 children={children}
                 babies={babies}
                 locale={locale}
+                stayType={stayType}
               />
             ) : (
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center">

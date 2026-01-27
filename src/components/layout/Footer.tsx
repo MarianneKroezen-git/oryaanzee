@@ -98,16 +98,17 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-gray-400">
                 <MapPin className="h-5 w-5 flex-shrink-0 mt-0.5 text-[#b8956b]" />
-                <span>
-                  Egmond aan Zee
-                  <br />
-                  Noord-Holland, Nederland
-                </span>
+                <div>
+                  <p className="text-gray-300 text-sm font-medium">Beach House & Beach Cottage</p>
+                  <p>Boulevard Zuid 12, Egmond aan Zee</p>
+                  <p className="text-gray-300 text-sm font-medium mt-2">Duin Lodge</p>
+                  <p>Oude Schulpweg 20-Z, Egmond Binnen</p>
+                </div>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
                 <Phone className="h-5 w-5 flex-shrink-0 text-[#b8956b]" />
-                <a href="tel:+31612345678" className="hover:text-white">
-                  +31 6 1234 5678
+                <a href="tel:+31614780803" className="hover:text-white">
+                  06-147 80 803
                 </a>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
@@ -125,7 +126,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href={getLocalizedHref("/voorwaarden")}
+                  href={getLocalizedHref("/beleid")}
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Algemene voorwaarden

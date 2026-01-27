@@ -79,6 +79,21 @@
     "send": "Absenden",
     "success": "Vielen Dank für Ihre Nachricht! Wir werden uns so schnell wie möglich bei Ihnen melden."
   },
+  "policies": {
+    "title": "Richtlinien & Bedingungen",
+    "subtitle": "Lesen Sie hier unsere Bedingungen, unsere Stornierungsrichtlinien und die RECRON-Bedingungen, die für alle Buchungen bei Ory aan Zee gelten.",
+    "cancellation": "Stornierungsrichtlinien",
+    "recron": "RECRON-Bedingungen für Ferienunterkünfte",
+    "recronIntro": "Die RECRON-Bedingungen wurden in Absprache mit dem niederländischen Verbraucherverband und dem ANWB im Rahmen der Koordinierungsgruppe für Selbstregulierung des Sozial- und Wirtschaftsrats erstellt und sind seit dem 1. Juli 2016 in Kraft.",
+    "covid": "Zusätzliche Bedingungen bezüglich COVID-19 oder ähnlicher Situationen",
+    "disclaimer": "Der niederländische Originaltext ist rechtlich bindend. Die nachstehende Zusammenfassung dient nur zu Ihrer Information.",
+    "summary": "Zusammenfassung",
+    "cancellationSummary": "Die Stornierungsgebühren hängen davon ab, wie weit im Voraus Sie stornieren: mehr als 3 Monate vor Anreise: 15% des vereinbarten Preises; 3 bis 2 Monate: 50%; 2 bis 1 Monat: 75%; innerhalb eines Monats: 90%; am Anreisetag: 100%. Wenn mit schriftlicher Zustimmung des Eigentümers ein Ersatzgast gefunden wird, können die Kosten nach Abzug der Verwaltungsgebühren anteilig erstattet werden.",
+    "covidSummary": "Wenn behördliche Maßnahmen den Aufenthalt in Egmond einschränken oder verbieten, werden wir Sie kontaktieren und eine kostenlose Umbuchung anbieten. Wenn Sie aus persönlichen Gründen nicht reisen möchten, gelten die regulären Stornierungsbedingungen. Gäste sind selbst für den Abschluss einer Reise- und Stornoversicherung verantwortlich.",
+    "recronSummary": "Die RECRON-Bedingungen umfassen: Definitionen, Vertragsinhalt, Laufzeit, Preisgestaltung, Zahlungsbedingungen, Stornierungsgebühren, Nutzung durch Dritte, vorzeitige Abreise, Kündigung durch den Betreiber, Vorschriften, Instandhaltung, Haftung (max. 455.000 €), Streitbeilegung, Erfüllungsgarantie und Änderungen. Dies sind die niederländischen Standardbedingungen der Erholungsbranche.",
+    "showOriginal": "Niederländischen Originaltext anzeigen",
+    "hideOriginal": "Niederländischen Originaltext ausblenden"
+  },
   "footer": {
     "tagline": "Ultimativer Genuss in Egmond aan Zee",
     "quickLinks": "Schnelllinks",

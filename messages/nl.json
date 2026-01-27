@@ -79,6 +79,18 @@
     "send": "Versturen",
     "success": "Bedankt voor uw bericht! We nemen zo snel mogelijk contact met u op."
   },
+  "policies": {
+    "title": "Beleid & Voorwaarden",
+    "subtitle": "Lees hier onze voorwaarden, ons annuleringsbeleid en de RECRON-voorwaarden die van toepassing zijn op alle boekingen bij Ory aan Zee.",
+    "cancellation": "Annuleringsbeleid",
+    "recron": "RECRON-voorwaarden Vakantieverblijven",
+    "recronIntro": "De RECRON-voorwaarden zijn tot stand gekomen in overleg met de Consumentenbond en de ANWB, in het kader van de Coördinatiegroep Zelfreguleringsoverleg (CZ) van de Sociaal-Economische Raad en zijn in werking getreden per 1 juli 2016.",
+    "covid": "Aanvullende voorwaarden i.v.m. COVID-19 of soortgelijke situaties",
+    "disclaimer": "",
+    "summary": "",
+    "showOriginal": "Toon originele Nederlandse tekst",
+    "hideOriginal": "Verberg originele Nederlandse tekst"
+  },
   "footer": {
     "tagline": "Ultiem genieten in Egmond aan Zee",
     "quickLinks": "Snelle links",
